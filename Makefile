@@ -27,7 +27,7 @@ WUHB      := $(BUILD)/$(TARGET).wuhb
 
 all: $(RPX) $(WUHB)
 
-$(BUILD)/%.cpp.o: source/%.cpp
+$(BUILD)/objects/%.cpp.o: source/%.cpp
 	@mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
