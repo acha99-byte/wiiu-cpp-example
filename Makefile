@@ -18,7 +18,7 @@ CXXFLAGS  := $(ARCH) -O2 -Wall -Wextra -std=gnu++20 -fno-exceptions -fno-rtti -I
 WUT_SPECS := $(DEVKITPRO)/wut/share/wut.specs
 LDFLAGS   := $(ARCH) -specs=$(WUT_SPECS) -L$(WUT_ROOT)/lib
 
-OBJ       := $(BUILD)/main.cpp.o
+OBJ       := $(BUILD)/objects/main.cpp.o
 ELF       := $(BUILD)/$(TARGET).elf
 RPX       := $(BUILD)/$(TARGET).rpx
 WUHB      := $(BUILD)/$(TARGET).wuhb
