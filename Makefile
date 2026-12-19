@@ -3,8 +3,8 @@ export DEVKITPPC ?= $(DEVKITPRO)/devkitPPC
 
 TARGET     := app
 SRC_FOLDER := source
-OBJ_FOLDER := objects
 BUILD      := build
+OBJ_FOLDER := $(BUILD)/obj
 ICON       := data/icon.png
 AUTHOR     := me
 
@@ -49,5 +49,5 @@ $(WUHB): $(RPX) $(ICON)
 	$(WUHBTOOL) $< $@ --name="wiiu example" --short-name="homebrew" --author="$(AUTHOR)" --icon=$(ICON)
 
 clean:
-	@rm -rf $(BUILD) $(OBJ_FOLDER)
+	@rm -rf $(BUILD)
 	@echo "clean ..."
