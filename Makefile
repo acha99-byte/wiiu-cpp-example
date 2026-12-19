@@ -18,7 +18,8 @@ CXXFLAGS  := $(ARCH) -O2 -Wall -Wextra -std=gnu++20 -fno-exceptions -fno-rtti -I
 WUT_SPECS := $(DEVKITPRO)/wut/share/wut.specs
 LDFLAGS   := $(ARCH) -specs=$(WUT_SPECS) -L$(WUT_ROOT)/lib
 
-OBJ       := $(BUILD)/objects/main.cpp.o
+OBJ_FOLDER := objects
+OBJ       := $(OBJ_FOLDER)/main.cpp.o
 ELF       := $(BUILD)/$(TARGET).elf
 RPX       := $(BUILD)/$(TARGET).rpx
 WUHB      := $(BUILD)/$(TARGET).wuhb
@@ -27,11 +28,12 @@ WUHB      := $(BUILD)/$(TARGET).wuhb
 
 all: $(RPX) $(WUHB)
 
-$(BUILD)/objects/%.cpp.o: source/%.cpp
+$(OBJ_FOLDER)/%.cpp.o: source/%.cpp
 	@mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 $(ELF): $(OBJ)
+	@mkdir -p $(@D)
 	$(LD) $(LDFLAGS) $^ -lwut -lm -o $@
 
 $(RPX): $(ELF)
@@ -41,5 +43,5 @@ $(WUHB): $(RPX) $(ICON)
 	$(WUHBTOOL) $< $@ --name="wiiu example" --short-name="homebrew" --author="$(AUTHOR)" --icon=$(ICON)
 
 clean:
-	@rm -rf $(BUILD)
+	@rm -rf $(BUILD) $(OBJ_FOLDER)
 	@echo "clean ..."
