@@ -12,3 +12,9 @@ a minimal wii u homebrew example written in cpp using [devkitppc](https://devkit
 ```
 make
 ```
+
+## clean (removing build artifacts)
+
+```
+make clean
+```
