@@ -4,7 +4,6 @@ export DEVKITPPC ?= $(DEVKITPRO)/devkitPPC
 TARGET     := app
 SRC_FOLDER := source
 BUILD      := build
-OBJ_FOLDER := $(BUILD)/obj
 ICON       := data/icon.png
 AUTHOR     := me
 
@@ -21,25 +20,24 @@ WUT_SPECS  := $(DEVKITPRO)/wut/share/wut.specs
 LDFLAGS    := $(ARCH) -specs=$(WUT_SPECS) -L$(WUT_ROOT)/lib
 
 SOURCES    := $(wildcard $(SRC_FOLDER)/*.cpp)
-OBJ        := $(patsubst $(SRC_FOLDER)/%.cpp,$(OBJ_FOLDER)/%.cpp.o,$(SOURCES))
+OBJ        := $(patsubst $(SRC_FOLDER)/%.cpp,$(BUILD)/%.cpp.o,$(SOURCES))
 DEPS       := $(OBJ:.o=.d)
 
-ELF        := $(BUILD)/$(TARGET).elf
-RPX        := $(BUILD)/$(TARGET).rpx
-WUHB       := $(BUILD)/$(TARGET).wuhb
+ELF        := $(TARGET).elf
+RPX        := $(TARGET).rpx
+WUHB       := $(TARGET).wuhb
 
 .PHONY: all clean
 
 all: $(RPX) $(WUHB)
 
-$(OBJ_FOLDER)/%.cpp.o: $(SRC_FOLDER)/%.cpp
+$(BUILD)/%.cpp.o: $(SRC_FOLDER)/%.cpp
 	@mkdir -p $(@D)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 -include $(DEPS)
 
 $(ELF): $(OBJ)
-	@mkdir -p $(@D)
 	$(LD) $(LDFLAGS) $^ -lwut -lm -o $@
 
 $(RPX): $(ELF)
@@ -49,5 +47,5 @@ $(WUHB): $(RPX) $(ICON)
 	$(WUHBTOOL) $< $@ --name="wiiu example" --short-name="homebrew" --author="$(AUTHOR)" --icon=$(ICON)
 
 clean:
-	@rm -rf $(BUILD)
+	@rm -rf $(BUILD) $(ELF) $(RPX) $(WUHB)
 	@echo "clean ..."

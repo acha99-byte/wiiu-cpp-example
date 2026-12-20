@@ -4,5 +4,4 @@ build/
 *.wuhb
 *.d
 *.o
-objects/
 .DS_Store
